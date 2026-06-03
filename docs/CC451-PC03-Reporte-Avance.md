@@ -20,8 +20,10 @@ requisitos, y las **especificaciones de usabilidad**, junto al prototipo funcion
 al 70%.
 
 La aplicación es **original**, está licenciada como **open source (MIT)** y corre
-en una laptop convencional a través del navegador, con diseño responsive para
-dispositivos móviles.
+en una laptop convencional a través del navegador. Además es una **PWA
+instalable** en dispositivos móviles (ícono propio y pantalla completa), con
+diseño responsive. Cada bioma presenta flora distinta —árboles (bosque), cactus
+(desierto) y flores (jardín zen)— para reforzar la personalización visual.
 
 ---
 

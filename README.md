@@ -21,7 +21,9 @@ bioma visualmente. El entorno (bosque, desierto, jardín zen) se adapta a tu per
 emocional, inferido por IA a partir de un diario de voz.
 
 Es una aplicación con **interfaces no convencionales** que corre en una laptop
-convencional (navegador) y es responsive para móvil.
+convencional (navegador), es responsive y se puede **instalar como PWA** en el
+móvil (con ícono propio y pantalla completa). Cada bioma tiene su propia flora:
+🌲 árboles en el bosque, 🌵 cactus en el desierto y 🌸 flores en el jardín zen.
 
 ---
 
@@ -68,9 +70,14 @@ convencional (navegador) y es responsive para móvil.
 
 ## 🚀 Cómo correr el proyecto
 
+> 👥 **¿Sos del equipo y querés levantarlo paso a paso?** Mirá la
+> [**Guía del equipo**](docs/GUIA-EQUIPO.md) — incluye solución de problemas y
+> cómo instalarlo en el celular.
+
 ### Requisitos
 
 - **Node.js 20+** y **npm**
+- **Git**
 - Un navegador basado en Chromium (Chrome/Edge) para el dictado por voz
 
 ### 1. Instalar dependencias
@@ -79,11 +86,15 @@ convencional (navegador) y es responsive para móvil.
 npm install
 ```
 
+> `npm install` también genera el cliente de Prisma automáticamente (`postinstall`).
+
 ### 2. Preparar la base de datos
 
+SQLite — no hay que instalar ninguna base de datos.
+
 ```bash
-npx prisma migrate dev   # crea la base SQLite y aplica el esquema
-npx tsx prisma/seed.ts    # carga datos simulados de demostración
+npm run db:migrate   # crea la base SQLite y aplica el esquema
+npm run db:seed      # carga datos simulados de demostración
 ```
 
 ### 3. Configurar la clave de Gemini (opcional pero recomendado)
@@ -107,6 +118,28 @@ npm run dev
 ```
 
 Abrí **http://localhost:3000**.
+
+### Scripts disponibles
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` / `npm run start` | Build y arranque de producción |
+| `npm run lint` | Linter (ESLint) |
+| `npm run db:migrate` | Crea / actualiza la base |
+| `npm run db:seed` | Carga datos de demostración |
+
+### 📱 Instalarla en el móvil (PWA)
+
+La app es una **PWA instalable**. Como instalar requiere HTTPS, exponé el
+servidor local con un túnel:
+
+```bash
+npx cloudflared tunnel --url http://localhost:3000
+```
+
+Abrí la URL `https://…trycloudflare.com` en el celular → menú → **"Instalar
+aplicación"**. Detalle en la [Guía del equipo](docs/GUIA-EQUIPO.md).
 
 ---
 
